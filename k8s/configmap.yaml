@@ -10,3 +10,15 @@ data:
   WORKERS: "1"
   REDIS_HOST: feature-db
   REDIS_PORT: "6379"
+  db.json: |
+    {
+      "hostEnv": "REDIS_HOST",
+      "passwordEnv": "REDIS_PASSWORD",
+      "key": "wine:1",
+      "initial": "14.23,1.71,2.43,15.6,127.0,2.8,3.06,0.28,2.29,5.64,1.04,3.92,1065.0",
+      "changed": "12.86,1.35,2.32,18.0,122.0,1.51,1.25,0.21,0.94,4.1,0.76,1.29,630.0",
+      "output": "label",
+      "before": [0],
+      "after": [2],
+      "request": {"inputs": [{"name": "wine_id", "shape": [1], "datatype": "BYTES", "data": ["1"]}]}
+    }
