@@ -9,8 +9,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PORT=8080 \
     WORKERS=4 \
     MODEL_PATH=/models/wine \
-    MODEL_VERSION=1 \
-    SERVICE_VERSION=1
+    MODEL_VERSION=2 \
+    SERVICE_VERSION=2
 
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
