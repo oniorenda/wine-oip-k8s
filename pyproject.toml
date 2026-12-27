@@ -1,0 +1,26 @@
+[project]
+name = "wine-oip-service"
+version = "1.0.0"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "onnx>=1.17",
+]
+
+[dependency-groups]
+dev = [
+    "scikit-learn>=1.5",
+    "pytest>=8",
+    "httpx2",
+    "requests>=2.32",
+    "schemathesis>=3.38",
+    "locust>=2.32",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

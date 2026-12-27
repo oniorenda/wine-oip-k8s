@@ -1,0 +1,44 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: model-download
+  labels:
+    app: inference
+spec:
+  backoffLimit: 3
+  template:
+    metadata:
+      labels:
+        app: model-download
+    spec:
+      restartPolicy: OnFailure
+      securityContext:
+        runAsUser: 0
+      containers:
+        - name: download
+          image: ghcr.io/oniorenda/wine-oip-k8s:v1
+          command: ["python", "download_model.py"]
+          env:
+            - name: MODEL_URL
+              value: https://raw.githubusercontent.com/oniorenda/wine-oip-k8s/v1/artifacts
+            - name: MODEL_VERSIONS
+              value: "1,2"
+            - name: MODEL_PATH
+              valueFrom:
+                configMapKeyRef:
+                  name: inference-config
+                  key: MODEL_PATH
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          volumeMounts:
+            - name: model
+              mountPath: /models
+      volumes:
+        - name: model
+          persistentVolumeClaim:
+            claimName: inference-data

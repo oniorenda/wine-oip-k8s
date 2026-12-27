@@ -1,0 +1,10 @@
+{
+  "inputs": [
+    {
+      "name": "wine_id",
+      "shape": [1],
+      "datatype": "BYTES",
+      "data": ["1"]
+    }
+  ]
+}

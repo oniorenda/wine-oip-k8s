@@ -1,0 +1,29 @@
+{
+  "model_name": "wine",
+  "model_version": "1",
+  "features": [
+    "alcohol",
+    "malic_acid",
+    "ash",
+    "alcalinity_of_ash",
+    "magnesium",
+    "total_phenols",
+    "flavanoids",
+    "nonflavanoid_phenols",
+    "proanthocyanins",
+    "color_intensity",
+    "hue",
+    "od280/od315_of_diluted_wines",
+    "proline"
+  ],
+  "classes": [
+    "class_0",
+    "class_1",
+    "class_2"
+  ],
+  "sha256": "defd3641cc86217d8ab0e7326e3bbf8a360feb6f07f0fa132f5a6e0178ad58cc",
+  "split_seed": 42,
+  "model_seed": 17,
+  "test_accuracy": 0.9722,
+  "code_commit": "unknown"
+}

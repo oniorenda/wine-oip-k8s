@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: inference-config
+  labels:
+    app: inference
+data:
+  MODEL_NAME: wine
+  MODEL_PATH: /models/wine
+  WORKERS: "1"
+  REDIS_HOST: feature-db
+  REDIS_PORT: "6379"

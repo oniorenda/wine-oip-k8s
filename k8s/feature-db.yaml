@@ -1,0 +1,84 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: feature-db-seed
+  labels:
+    app: feature-db
+data:
+  seed.txt: |
+    SET wine:1 14.23,1.71,2.43,15.6,127.0,2.8,3.06,0.28,2.29,5.64,1.04,3.92,1065.0
+    SET wine:2 12.37,0.94,1.36,10.6,88.0,1.98,0.57,0.28,0.42,1.95,1.05,1.82,520.0
+    SET wine:3 12.86,1.35,2.32,18.0,122.0,1.51,1.25,0.21,0.94,4.1,0.76,1.29,630.0
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: feature-db
+  labels:
+    app: feature-db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: feature-db
+  template:
+    metadata:
+      labels:
+        app: feature-db
+    spec:
+      containers:
+        - name: redis
+          image: redis:7.4.2-alpine
+          args: ["redis-server", "--requirepass", "$(REDIS_PASSWORD)", "--save", "", "--appendonly", "no"]
+          env:
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: inference-db
+                  key: password
+          ports:
+            - name: redis
+              containerPort: 6379
+          lifecycle:
+            postStart:
+              exec:
+                command: ["sh", "-c", "until redis-cli -a \"$REDIS_PASSWORD\" --no-auth-warning ping | grep -q PONG; do sleep 1; done; redis-cli -a \"$REDIS_PASSWORD\" --no-auth-warning < /seed/seed.txt"]
+          readinessProbe:
+            exec:
+              command: ["sh", "-c", "redis-cli -a \"$REDIS_PASSWORD\" --no-auth-warning ping | grep -q PONG"]
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket:
+              port: redis
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+          volumeMounts:
+            - name: seed
+              mountPath: /seed
+              readOnly: true
+      volumes:
+        - name: seed
+          configMap:
+            name: feature-db-seed
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: feature-db
+  labels:
+    app: feature-db
+spec:
+  type: ClusterIP
+  selector:
+    app: feature-db
+  ports:
+    - name: redis
+      port: 6379
+      targetPort: redis
