@@ -24,6 +24,7 @@
   "sha256": "defd3641cc86217d8ab0e7326e3bbf8a360feb6f07f0fa132f5a6e0178ad58cc",
   "split_seed": 42,
   "model_seed": 17,
+  "alpha": 1.0,
   "test_accuracy": 0.9722,
-  "code_commit": "unknown"
+  "code_commit": "00e3118e140d6491a91dd083718a285f42ad44df"
 }
