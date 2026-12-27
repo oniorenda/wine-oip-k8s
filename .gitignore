@@ -6,3 +6,4 @@ __pycache__/
 loadtest/results/
 .schemathesis/
 hw2-*.exe
+hw2-*.json
